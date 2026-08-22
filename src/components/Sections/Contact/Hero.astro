@@ -1,0 +1,15 @@
+---
+// src/components/Sections/Contact/Hero.astro — Figma "Header - Hero Panel" (node 9:22).
+//
+// The contact page's header panel: a QUEST START tag, the GET IN TOUCH H1, and the intro line.
+// Static page copy (verbatim from the mock), so it takes no props. Renders the shared
+// Global/HeroPanel so it can't drift from the other page heroes. Above the fold → no <Reveal>.
+import HeroPanel from "@components/Sections/Global/HeroPanel.astro";
+---
+
+<HeroPanel
+  headingId="contact-hero-heading"
+  tagline="Open To Opportunities"
+  heading="Get in Touch"
+  intro="I am currently open to software development internships and entry-level opportunities. Reach out by email or use the form below."
+/>

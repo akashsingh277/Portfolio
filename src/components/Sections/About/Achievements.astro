@@ -1,0 +1,75 @@
+---
+// src/components/Sections/About/Achievements.astro — Figma "Achievements Section" (node 25:124).
+//
+// Data-only section: the shared heading + 1/2/3-col card grid live in <CardGrid>; this file supplies
+// the six achievement cards. Same ContentCard shell as Project Log — only the tag (all UNLOCKED) and
+// copy differ. Below the fold → the <Reveal> inside CardGrid.
+//
+// CONTENT: the mock's demo achievements (meaningful, typed local). All UNLOCKED → success tone.
+// hrefs are placeholder anchors (achievements have no detail route) — kept as "#" so the card is
+// still a single focusable link with its title as the accessible name. Thumbnails spread from the
+// shared `demoThumbs` (mirrors Project Log) — placeholder art to swap for real badges.
+import { type ContentCardProps } from "@components/Cards/ContentCard.astro";
+import CardGrid from "@components/Sections/Global/CardGrid.astro";
+
+import { demoThumbs } from "./demoThumbs";
+
+const achievements: readonly ContentCardProps[] = [
+  {
+    ...demoThumbs.cliQuest,
+    title: "Java Data Structures and Algorithms",
+    description: "Advanced abstract data structures, trees, and searching frameworks — Udemy.",
+    href: "/contact/",
+    badgeLabel: "Listed",
+    badgeVariant: "success",
+    cta: "Contact",
+  },
+  {
+    ...demoThumbs.retroChat,
+    title: "Full-Stack Web Development Bootcamp",
+    description: "Production-tier frontend states and relational databases — Udemy.",
+    href: "/contact/",
+    badgeLabel: "Listed",
+    badgeVariant: "success",
+    cta: "Contact",
+  },
+  {
+    ...demoThumbs.cssGrid,
+    title: "Data Analytics Job Simulation",
+    description: "Industry-modeled pipelines covering automated data validation and processing arrays — Deloitte.",
+    href: "/contact/",
+    badgeLabel: "Listed",
+    badgeVariant: "success",
+    cta: "Contact",
+  },
+  {
+    ...demoThumbs.retroDeploy,
+    title: "Education",
+    description: "B.Tech in Computer Science and Engineering (Data Science), CGPA: 7.4.",
+    href: "/contact/",
+    badgeLabel: "Listed",
+    badgeVariant: "success",
+    cta: "Contact",
+  },
+  {
+    ...demoThumbs.pixelArt,
+    title: "CBSE Class XII",
+    description: "82.4% — 2022.",
+    href: "/contact/",
+    badgeLabel: "Listed",
+    badgeVariant: "success",
+    cta: "Contact",
+  },
+  {
+    ...demoThumbs.floppyDisk,
+    title: "CBSE Class X",
+    description: "91.8% — 2020.",
+    href: "/contact/",
+    badgeLabel: "Listed",
+    badgeVariant: "success",
+    cta: "Contact",
+  },
+];
+---
+
+<CardGrid headingId="achievements-heading" title="Certifications & Education" items={achievements} />
